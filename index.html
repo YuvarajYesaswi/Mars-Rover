@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mars Rover Perseverance Explorer</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        space: '#0B0D17',
+                        martian: '#E2583E'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        orbitron: ['Orbitron', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-transparent text-white font-sans overflow-x-hidden selection:bg-martian selection:text-white">
+
+    <!-- Fixed 3D Canvas Background -->
+    <canvas id="mars-canvas" class="fixed top-0 left-0 w-screen h-screen -z-10"></canvas>
+    
+    <!-- Cursor Glow Effect -->
+    <div id="cursor-glow" class="pointer-events-none fixed w-[500px] h-[500px] rounded-full z-[-5] -translate-x-1/2 -translate-y-1/2" style="background: radial-gradient(circle, rgba(226,88,62,0.15) 0%, rgba(0,0,0,0) 70%); will-change: left, top; transition: left 0.15s ease-out, top 0.15s ease-out;"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300 glass-nav px-6 md:px-12 py-5 flex justify-between items-center">
+        <div class="text-2xl font-orbitron font-bold tracking-wider text-martian flex items-center gap-2 drop-shadow-md">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path></svg>
+            PERSEVERANCE
+        </div>
+        <ul class="hidden md:flex space-x-10 font-semibold text-xs tracking-[0.2em] uppercase text-gray-300">
+            <li><a href="#home" class="hover:text-martian transition-colors duration-300">Home</a></li>
+            <li><a href="#dashboard" class="hover:text-martian transition-colors duration-300">Mission</a></li>
+            <li><a href="#" class="hover:text-martian transition-colors duration-300">Gallery</a></li>
+        </ul>
+        <button class="md:hidden text-gray-300 hover:text-white">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative w-full h-screen flex items-center justify-center overflow-hidden">
+        
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-4 md:px-8 mt-16 pointer-events-none w-full max-w-5xl mx-auto">
+            <div class="inline-block px-4 py-1.5 rounded-full border border-martian/30 bg-martian/10 text-martian text-xs font-orbitron tracking-widest uppercase mb-6 backdrop-blur-sm animate-pulse">
+                Live from Jezero Crater
+            </div>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-orbitron font-black mb-6 tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white via-gray-200 to-gray-500 drop-shadow-xl uppercase">
+                Explore <br class="md:hidden" />The <span class="text-transparent bg-clip-text bg-gradient-to-br from-martian to-orange-400">Red</span> Planet
+            </h1>
+            <p class="text-base md:text-xl font-light tracking-wide text-gray-400 max-w-2xl mx-auto drop-shadow-md mb-10 leading-relaxed">
+                Join the Perseverance Rover on its historic mission to seek signs of ancient life and collect samples of rock and regolith for future return to Earth.
+            </p>
+            <div class="pointer-events-auto flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#dashboard" class="px-8 py-4 bg-martian hover:bg-orange-600 text-white font-orbitron text-sm tracking-widest font-bold rounded-full transition-all duration-300 shadow-[0_0_20px_rgba(226,88,62,0.4)] hover:shadow-[0_0_35px_rgba(226,88,62,0.8)] hover:-translate-y-1">
+                    VIEW MISSION DATA
+                </a>
+                <button class="px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-orbitron text-sm tracking-widest font-bold rounded-full backdrop-blur-md transition-all duration-300 hover:-translate-y-1">
+                    INTERACT IN 3D
+                </button>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce z-10 text-gray-500 hover:text-white transition-colors cursor-pointer pointer-events-auto">
+            <a href="#dashboard">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+            </a>
+        </div>
+        
+        <!-- UI overlay elements for 3D realism -->
+        <div class="absolute bottom-8 left-8 text-xs font-orbitron text-gray-500 tracking-widest pointer-events-none hidden md:block">
+            LAT: 18.446° N<br>
+            LON: 77.451° E
+        </div>
+        <div class="absolute bottom-8 right-8 text-xs font-orbitron text-gray-500 tracking-widest text-right pointer-events-none hidden md:block">
+            ALT: -2568m<br>
+            TEMP: -65°C
+        </div>
+    </header>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="relative py-24 px-6 md:px-12 lg:px-24 min-h-screen flex flex-col justify-center bg-[#0B0D17]/70 backdrop-blur-sm z-10 overflow-hidden">
+        
+        <!-- Background decorative elements -->
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-martian/30 to-transparent"></div>
+        <div class="absolute top-1/4 -left-64 w-96 h-96 bg-martian/5 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 -right-64 w-96 h-96 bg-blue-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto w-full relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-orbitron tracking-[0.3em] text-martian uppercase mb-2">Telemetry Data</h2>
+                <h3 class="text-4xl md:text-5xl font-orbitron font-bold text-white">
+                    MISSION <span class="text-transparent bg-clip-text bg-gradient-to-br from-white to-gray-500">DASHBOARD</span>
+                </h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <!-- Card 1 -->
+                <div class="stat-card glass-card p-8 rounded-3xl flex flex-col relative group">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity duration-500 text-martian">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-martian/10 border border-martian/20 flex items-center justify-center text-martian mb-6 group-hover:scale-110 transition-transform duration-500">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    </div>
+                    <h4 class="text-gray-400 text-xs font-semibold tracking-[0.2em] uppercase mb-1">Distance Traveled</h4>
+                    <div class="flex items-baseline gap-2">
+                        <p class="text-4xl font-orbitron font-bold text-white">29.8</p>
+                        <span class="text-sm font-orbitron text-martian">km</span>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-white/5 text-xs text-gray-500">
+                        Updated 12 mins ago
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="stat-card glass-card p-8 rounded-3xl flex flex-col relative group">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity duration-500 text-martian">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-martian/10 border border-martian/20 flex items-center justify-center text-martian mb-6 group-hover:scale-110 transition-transform duration-500">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h4 class="text-gray-400 text-xs font-semibold tracking-[0.2em] uppercase mb-1">Sols on Mars</h4>
+                    <div class="flex items-baseline gap-2">
+                        <p class="text-4xl font-orbitron font-bold text-white">1,024</p>
+                        <span class="text-sm font-orbitron text-martian">sols</span>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-white/5 text-xs text-gray-500">
+                        Mission Status: <span class="text-green-400">Nominal</span>
+                    </div>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="stat-card glass-card p-8 rounded-3xl flex flex-col relative group">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity duration-500 text-martian">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-martian/10 border border-martian/20 flex items-center justify-center text-martian mb-6 group-hover:scale-110 transition-transform duration-500">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h4 class="text-gray-400 text-xs font-semibold tracking-[0.2em] uppercase mb-1">Images Taken</h4>
+                    <div class="flex items-baseline gap-2">
+                        <p class="text-4xl font-orbitron font-bold text-white">605K</p>
+                        <span class="text-sm font-orbitron text-martian">+</span>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-white/5 text-xs text-gray-500">
+                        Raw & Processed
+                    </div>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="stat-card glass-card p-8 rounded-3xl flex flex-col relative group">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity duration-500 text-martian">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-martian/10 border border-martian/20 flex items-center justify-center text-martian mb-6 group-hover:scale-110 transition-transform duration-500">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h4 class="text-gray-400 text-xs font-semibold tracking-[0.2em] uppercase mb-1">Power Output</h4>
+                    <div class="flex items-baseline gap-2">
+                        <p class="text-4xl font-orbitron font-bold text-white">110</p>
+                        <span class="text-sm font-orbitron text-martian">W</span>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-white/5 text-xs text-gray-500 flex items-center justify-between">
+                        MMRTG Source
+                        <span class="flex h-2 w-2 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center">
+                <p class="text-gray-500 text-sm font-light">Data courtesy of NASA/JPL-Caltech</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    
+    <!-- Custom Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
